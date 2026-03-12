@@ -1,0 +1,92 @@
+[
+  {
+    "level": 1,
+    "surah": "Al-Fatiha",
+    "arabic": "بسم الله الرحمن الرحيم",
+    "translation_fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux",
+    "translation_en": "In the name of Allah, the Most Gracious, the Most Merciful",
+    "exercise_words": ["الله", "بسم", "الرحمن", "الرحيم"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 2,
+    "surah": "Al-Fatiha",
+    "arabic": "الحمد لله رب العالمين",
+    "translation_fr": "Louange à Allah, Seigneur de l'univers",
+    "translation_en": "All praise is due to Allah, the Lord of the worlds",
+    "exercise_words": ["العالمين", "الحمد", "لله", "رب"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 3,
+    "surah": "Al-Fatiha",
+    "arabic": "الرحمن الرحيم",
+    "translation_fr": "Le Tout Miséricordieux, le Très Miséricordieux",
+    "translation_en": "The Most Gracious, the Most Merciful",
+    "exercise_words": ["الرحيم", "الرحمن", "الله"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 4,
+    "surah": "Al-Ikhlas",
+    "arabic": "قل هو الله أحد",
+    "translation_fr": "Dis : Il est Allah, Unique",
+    "translation_en": "Say, \"He is Allah, [who is] One",
+    "exercise_words": ["أحد", "هو", "قل", "الله"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 5,
+    "surah": "Al-Ikhlas",
+    "arabic": "الله الصمد",
+    "translation_fr": "Allah, Le Seul à être imploré pour ce que nous désirons",
+    "translation_en": "Allah, the Eternal Refuge",
+    "exercise_words": ["الصمد", "الله", "أحد"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 6,
+    "surah": "Al-Ikhlas",
+    "arabic": "لم يلد ولم يولد",
+    "translation_fr": "Il n'a jamais engendré, n'a pas été engendré non plus",
+    "translation_en": "He neither begets nor is born",
+    "exercise_words": ["يولد", "ولم", "يلد", "لم"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 7,
+    "surah": "Al-Ikhlas",
+    "arabic": "ولم يكن له كفوا أحد",
+    "translation_fr": "Et nul n'est égal à Lui",
+    "translation_en": "Nor is there to Him any equivalent",
+    "exercise_words": ["أحد", "كفوا", "له", "ولم", "يكن"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 8,
+    "surah": "Al-Falaq",
+    "arabic": "قل أعوذ برب الفلق",
+    "translation_fr": "Dis : Je cherche protection auprès du Seigneur de l'aube naissante",
+    "translation_en": "Say, \"I seek refuge in the Lord of daybreak",
+    "exercise_words": ["الفلق", "برب", "أعوذ", "قل"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 9,
+    "surah": "An-Nas",
+    "arabic": "قل أعوذ برب الناس",
+    "translation_fr": "Dis : Je cherche protection auprès du Seigneur des hommes",
+    "translation_en": "Say, \"I seek refuge in the Lord of mankind",
+    "exercise_words": ["الناس", "برب", "أعوذ", "قل"],
+    "exercise_type": "complete_the_phrase"
+  },
+  {
+    "level": 10,
+    "surah": "Al-Asr",
+    "arabic": "والعصر",
+    "translation_fr": "Par le Temps",
+    "translation_en": "By time",
+    "exercise_words": ["والعصر", "الزمن"],
+    "exercise_type": "complete_the_phrase"
+  }
+]
