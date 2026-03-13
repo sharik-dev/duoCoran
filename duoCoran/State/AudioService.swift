@@ -1,4 +1,6 @@
 import AVFoundation
+import AudioToolbox
+import UIKit
 
 /// TTS service using iOS built-in Arabic voice (ar-SA).
 /// Conforms to AVSpeechSynthesizerDelegate so views can observe isPlaying.
@@ -37,6 +39,14 @@ final class AudioService: NSObject, AVSpeechSynthesizerDelegate {
     func stop() {
         synthesizer.stopSpeaking(at: .immediate)
         isPlaying = false
+    }
+
+    /// Haptic + system sound chime to celebrate level completion.
+    func playCompletionEffect() {
+        let generator = UINotificationFeedbackGenerator()
+        generator.prepare()
+        generator.notificationOccurred(.success)
+        AudioServicesPlaySystemSound(1016)
     }
 
     // MARK: - AVSpeechSynthesizerDelegate

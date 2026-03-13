@@ -1,8 +1,12 @@
 import Foundation
 
 enum ExerciseType: String, Codable {
-    case completeThePhrase = "complete_the_phrase"
-    case translateToLanguage = "translate"
+    case completeThePhrase    = "complete_the_phrase"
+    case translateToLanguage  = "translate"
+    case multipleChoice       = "multiple_choice"
+    case listenChoosePhonetic = "listen_choose_phonetic"
+    case rebuildVerse         = "rebuild_verse"
+    case fillMissingPhonetic  = "fill_missing_phonetic"
 }
 
 struct Exercise: Codable, Identifiable {
@@ -19,6 +23,8 @@ struct Exercise: Codable, Identifiable {
     let translationFr: String
     let translationEn: String
     let exerciseWords: [String]
+    /// Latin phonetic versions of each exercise word, same order as exerciseWords
+    let phoneticWords: [String]
     let exerciseType: ExerciseType
 
     enum CodingKeys: String, CodingKey {
@@ -30,6 +36,7 @@ struct Exercise: Codable, Identifiable {
         case translationFr = "translation_fr"
         case translationEn = "translation_en"
         case exerciseWords = "exercise_words"
+        case phoneticWords = "phonetic_words"
         case exerciseType = "exercise_type"
     }
 }

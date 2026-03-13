@@ -11,6 +11,7 @@ let quranDataJSON = """
     "translation_fr": "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux",
     "translation_en": "In the name of Allah, the Most Gracious, the Most Merciful",
     "exercise_words": ["الرحمن", "بسم", "الرحيم", "الله"],
+    "phonetic_words": ["r-raḥmāni", "Bismi", "r-raḥīm", "llāhi"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -22,7 +23,8 @@ let quranDataJSON = """
     "translation_fr": "Louange à Allah, Seigneur de l'univers",
     "translation_en": "All praise is due to Allah, the Lord of the worlds",
     "exercise_words": ["رب", "الحمد", "العالمين", "لله"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["rabbi", "Al-ḥamdu", "l-ʿālamīn", "li-llāhi"],
+    "exercise_type": "rebuild_verse"
   },
   {
     "level": 3,
@@ -33,7 +35,8 @@ let quranDataJSON = """
     "translation_fr": "Le Tout Miséricordieux, le Très Miséricordieux",
     "translation_en": "The Most Gracious, the Most Merciful",
     "exercise_words": ["الرحيم", "الرحمن"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["r-raḥīm", "Ar-raḥmāni"],
+    "exercise_type": "multiple_choice"
   },
   {
     "level": 4,
@@ -44,7 +47,8 @@ let quranDataJSON = """
     "translation_fr": "Maître du Jour de la rétribution",
     "translation_en": "Master of the Day of Judgment",
     "exercise_words": ["يوم", "الدين", "مالك"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["yawmi", "d-dīn", "Māliki"],
+    "exercise_type": "fill_missing_phonetic"
   },
   {
     "level": 5,
@@ -55,6 +59,7 @@ let quranDataJSON = """
     "translation_fr": "C'est Toi que nous adorons et c'est Toi dont nous implorons le secours",
     "translation_en": "You alone we worship and You alone we ask for help",
     "exercise_words": ["وإياك", "إياك", "نستعين", "نعبد"],
+    "phonetic_words": ["wa-iyyāka", "Iyyāka", "nastaʿīn", "naʿbudu"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -66,7 +71,8 @@ let quranDataJSON = """
     "translation_fr": "Guide-nous dans le droit chemin",
     "translation_en": "Guide us to the straight path",
     "exercise_words": ["المستقيم", "اهدنا", "الصراط"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["l-mustaqīm", "Ihdinā", "ṣ-ṣirāṭa"],
+    "exercise_type": "rebuild_verse"
   },
   {
     "level": 7,
@@ -77,6 +83,7 @@ let quranDataJSON = """
     "translation_fr": "Le chemin de ceux que Tu as comblés de bienfaits",
     "translation_en": "The path of those upon whom You have bestowed favor",
     "exercise_words": ["أنعمت", "صراط", "عليهم", "الذين"],
+    "phonetic_words": ["anʿamta", "Ṣirāṭa", "ʿalayhim", "l-ladhīna"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -88,7 +95,8 @@ let quranDataJSON = """
     "translation_fr": "Dis : Il est Allah, Unique",
     "translation_en": "Say, He is Allah, [who is] One",
     "exercise_words": ["أحد", "هو", "قل", "الله"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["aḥad", "huwa", "Qul", "llāhu"],
+    "exercise_type": "listen_choose_phonetic"
   },
   {
     "level": 9,
@@ -99,7 +107,8 @@ let quranDataJSON = """
     "translation_fr": "Allah, le Seul à être imploré pour ce que nous désirons",
     "translation_en": "Allah, the Eternal Refuge",
     "exercise_words": ["الصمد", "الله"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["ṣ-ṣamad", "Allāhu"],
+    "exercise_type": "multiple_choice"
   },
   {
     "level": 10,
@@ -110,6 +119,7 @@ let quranDataJSON = """
     "translation_fr": "Il n'a jamais engendré, n'a pas été engendré non plus",
     "translation_en": "He neither begets nor is born",
     "exercise_words": ["يولد", "ولم", "يلد", "لم"],
+    "phonetic_words": ["yūlad", "wa-lam", "yalid", "Lam"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -121,6 +131,7 @@ let quranDataJSON = """
     "translation_fr": "Et nul n'est égal à Lui",
     "translation_en": "Nor is there to Him any equivalent",
     "exercise_words": ["أحد", "كفوا", "يكن", "له", "ولم"],
+    "phonetic_words": ["aḥad", "kufuwan", "yakun", "lahū", "Wa-lam"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -132,7 +143,8 @@ let quranDataJSON = """
     "translation_fr": "Dis : Je cherche protection auprès du Seigneur de l'aube naissante",
     "translation_en": "Say, I seek refuge in the Lord of daybreak",
     "exercise_words": ["برب", "أعوذ", "الفلق", "قل"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["bi-rabbi", "aʿūdhu", "l-falaq", "Qul"],
+    "exercise_type": "listen_choose_phonetic"
   },
   {
     "level": 13,
@@ -143,7 +155,8 @@ let quranDataJSON = """
     "translation_fr": "Contre le mal de ce qu'Il a créé",
     "translation_en": "From the evil of that which He created",
     "exercise_words": ["ما", "من", "خلق", "شر"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["mā", "Min", "khalaq", "sharri"],
+    "exercise_type": "fill_missing_phonetic"
   },
   {
     "level": 14,
@@ -154,6 +167,7 @@ let quranDataJSON = """
     "translation_fr": "Contre le mal de l'obscurité quand elle s'étend",
     "translation_en": "And from the evil of darkness when it settles",
     "exercise_words": ["إذا", "ومن", "وقب", "غاسق", "شر"],
+    "phonetic_words": ["idhā", "Wa-min", "waqab", "ghāsiqin", "sharri"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -165,6 +179,7 @@ let quranDataJSON = """
     "translation_fr": "Contre le mal de celles qui soufflent sur les nœuds",
     "translation_en": "And from the evil of those who blow on knots",
     "exercise_words": ["العقد", "ومن", "النفاثات", "في", "شر"],
+    "phonetic_words": ["l-ʿuqad", "Wa-min", "n-naffāthāti", "fī", "sharri"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -176,6 +191,7 @@ let quranDataJSON = """
     "translation_fr": "Contre le mal de l'envieux quand il envie",
     "translation_en": "And from the evil of an envier when he envies",
     "exercise_words": ["إذا", "شر", "ومن", "حسد", "حاسد"],
+    "phonetic_words": ["idhā", "sharri", "Wa-min", "ḥasad", "ḥāsidin"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -187,7 +203,8 @@ let quranDataJSON = """
     "translation_fr": "Dis : Je cherche protection auprès du Seigneur des hommes",
     "translation_en": "Say, I seek refuge in the Lord of mankind",
     "exercise_words": ["برب", "قل", "الناس", "أعوذ"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["bi-rabbi", "Qul", "n-nās", "aʿūdhu"],
+    "exercise_type": "listen_choose_phonetic"
   },
   {
     "level": 18,
@@ -198,7 +215,8 @@ let quranDataJSON = """
     "translation_fr": "Le Roi des hommes",
     "translation_en": "The Sovereign of mankind",
     "exercise_words": ["الناس", "ملك"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["n-nās", "Maliki"],
+    "exercise_type": "multiple_choice"
   },
   {
     "level": 19,
@@ -209,7 +227,8 @@ let quranDataJSON = """
     "translation_fr": "Le Dieu des hommes",
     "translation_en": "The God of mankind",
     "exercise_words": ["الناس", "إله"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["n-nās", "Ilāhi"],
+    "exercise_type": "multiple_choice"
   },
   {
     "level": 20,
@@ -220,7 +239,8 @@ let quranDataJSON = """
     "translation_fr": "Contre le mal du mauvais conseiller, le tentateur",
     "translation_en": "From the evil of the retreating whisperer",
     "exercise_words": ["الخناس", "شر", "من", "الوسواس"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["l-khannās", "sharri", "Min", "l-waswāsi"],
+    "exercise_type": "rebuild_verse"
   },
   {
     "level": 21,
@@ -231,6 +251,7 @@ let quranDataJSON = """
     "translation_fr": "Qui souffle le mal dans les cœurs des hommes",
     "translation_en": "Who whispers in the breasts of mankind",
     "exercise_words": ["في", "الذي", "الناس", "صدور", "يوسوس"],
+    "phonetic_words": ["fī", "Alladhī", "n-nās", "ṣudūri", "yuwaswisu"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -242,6 +263,7 @@ let quranDataJSON = """
     "translation_fr": "Qu'ils soient djinns ou hommes",
     "translation_en": "From among the jinn and mankind",
     "exercise_words": ["والناس", "من", "الجنة"],
+    "phonetic_words": ["wa-n-nās", "Mina", "l-jinnati"],
     "exercise_type": "complete_the_phrase"
   },
   {
@@ -253,7 +275,8 @@ let quranDataJSON = """
     "translation_fr": "Par le Temps",
     "translation_en": "By time",
     "exercise_words": ["والعصر"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["Wa-l-ʿaṣr"],
+    "exercise_type": "multiple_choice"
   },
   {
     "level": 24,
@@ -264,7 +287,8 @@ let quranDataJSON = """
     "translation_fr": "Certes l'homme est en perdition",
     "translation_en": "Indeed, mankind is in loss",
     "exercise_words": ["لفي", "إن", "خسر", "الإنسان"],
-    "exercise_type": "complete_the_phrase"
+    "phonetic_words": ["la-fī", "Inna", "khusr", "l-insāna"],
+    "exercise_type": "fill_missing_phonetic"
   },
   {
     "level": 25,
@@ -275,6 +299,7 @@ let quranDataJSON = """
     "translation_fr": "Sauf ceux qui ont cru et accompli de bonnes œuvres",
     "translation_en": "Except for those who have believed and done righteous deeds",
     "exercise_words": ["آمنوا", "وعملوا", "إلا", "الصالحات", "الذين"],
+    "phonetic_words": ["āmanū", "wa-ʿamilū", "Illā", "ṣ-ṣāliḥāt", "l-ladhīna"],
     "exercise_type": "complete_the_phrase"
   }
 ]

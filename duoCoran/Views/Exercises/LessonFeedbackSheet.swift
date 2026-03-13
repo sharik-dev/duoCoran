@@ -3,7 +3,10 @@ import SwiftUI
 struct LessonFeedbackSheet: View {
     let isCorrect: Bool
     let onContinue: () -> Void
-    
+
+    @State private var showShareInfo = false
+    @State private var showFlagInfo = false
+
     var body: some View {
         VStack(spacing: 20) {
             HStack {
@@ -23,16 +26,25 @@ struct LessonFeedbackSheet: View {
                         .font(.system(size: 24, weight: .bold, design: .rounded))
                         .foregroundColor(DuoTheme.duoRedDark)
                 }
-                
+
                 Spacer()
-                
-                // Share and Flag icons (from screenshot)
+
+                // Share and Flag icons
                 HStack(spacing: 15) {
-                    Image(systemName: "square.and.arrow.up")
-                    Image(systemName: "flag")
+                    Button { showShareInfo = true } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(isCorrect ? DuoTheme.duoGreenDark : DuoTheme.duoRedDark)
+                    }
+                    .buttonStyle(PlainButtonStyle())
+
+                    Button { showFlagInfo = true } label: {
+                        Image(systemName: "flag")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(isCorrect ? DuoTheme.duoGreenDark : DuoTheme.duoRedDark)
+                    }
+                    .buttonStyle(PlainButtonStyle())
                 }
-                .font(.system(size: 20, weight: .bold))
-                .foregroundColor(isCorrect ? DuoTheme.duoGreenDark : DuoTheme.duoRedDark)
             }
             .padding(.horizontal)
             
@@ -48,6 +60,61 @@ struct LessonFeedbackSheet: View {
         .background(isCorrect ? DuoTheme.duoGreen.opacity(0.15) : DuoTheme.duoRed.opacity(0.15))
         .background(.ultraThinMaterial)
         .cornerRadius(24, corners: [.topLeft, .topRight])
+        .sheet(isPresented: $showShareInfo) {
+            FeedbackActionSheet(
+                icon: "square.and.arrow.up",
+                color: DuoTheme.duoBlue,
+                title: "Partager / Share",
+                message: "Partage ta progression avec tes amis et invite-les à apprendre le Coran !\nShare your progress with friends and invite them to learn the Quran!"
+            )
+            .presentationDetents([.fraction(0.38)])
+            .presentationBackground(DuoTheme.bgDarkSecondary)
+        }
+        .sheet(isPresented: $showFlagInfo) {
+            FeedbackActionSheet(
+                icon: "flag",
+                color: DuoTheme.duoYellow,
+                title: "Signaler / Report",
+                message: "Tu penses qu'il y a une erreur dans cet exercice ? Signale-le pour nous aider à améliorer l'application.\nThink there's a mistake in this exercise? Report it to help us improve."
+            )
+            .presentationDetents([.fraction(0.38)])
+            .presentationBackground(DuoTheme.bgDarkSecondary)
+        }
+    }
+}
+
+// MARK: - Feedback action sheet
+
+private struct FeedbackActionSheet: View {
+    let icon: String
+    let color: Color
+    let title: String
+    let message: String
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Capsule()
+                .fill(DuoTheme.borderDark)
+                .frame(width: 40, height: 4)
+                .padding(.top, 12)
+
+            Image(systemName: icon)
+                .font(.system(size: 40))
+                .foregroundColor(color)
+                .padding(.top, 4)
+
+            Text(title)
+                .font(.system(size: 20, weight: .bold, design: .rounded))
+                .foregroundColor(.white)
+
+            Text(message)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundColor(DuoTheme.textSecondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 28)
+
+            Spacer()
+        }
     }
 }
 

@@ -47,14 +47,6 @@ struct LevelNodeView: View {
                 if state == .current { isBouncing = true }
             }
 
-            // Stars rating below node
-            HStack(spacing: 4) {
-                ForEach(0..<3, id: \.self) { _ in
-                    Image(systemName: state == .completed ? "star.fill" : "star")
-                        .foregroundColor(state == .completed ? DuoTheme.duoYellow : DuoTheme.borderDark)
-                        .font(.system(size: 11))
-                }
-            }
         }
     }
 

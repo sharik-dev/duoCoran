@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth:*)",
+      "Bash(git init:*)",
+      "Bash(git branch:*)",
+      "Bash(git commit:*)",
+      "Bash(gh repo:*)",
+      "Bash(tree /Users/sharikmohamed/Documents/MyProject/duoCoran -L 3 -I \".git|.xcodeproj\" 2>/dev/null || find /Users/sharikmohamed/Documents/MyProject/duoCoran -type d -not -path \"*/\\\\.git/*\" -not -path \"*\\\\.xcodeproj/*\" | sed 's|[^/]*/| |g' | sort)"
+    ]
+  }
+}

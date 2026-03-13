@@ -21,6 +21,7 @@ struct LessonContainerView: View {
     @State private var showFeedback = false
     @State private var isAnswerCorrect = false
     @State private var exercise: Exercise?
+    @State private var showHeartsInfo = false
 
     var body: some View {
         ZStack {
@@ -66,13 +67,16 @@ struct LessonContainerView: View {
                         }
 
                         // Hearts
-                        HStack(spacing: 4) {
-                            Image(systemName: "heart.fill")
-                                .foregroundColor(DuoTheme.duoRed)
-                            Text("\(appState.hearts)")
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundColor(DuoTheme.duoRed)
+                        Button { showHeartsInfo = true } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: "heart.fill")
+                                    .foregroundColor(DuoTheme.duoRed)
+                                Text("\(appState.hearts)")
+                                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                                    .foregroundColor(DuoTheme.duoRed)
+                            }
                         }
+                        .buttonStyle(PlainButtonStyle())
                     }
                     .padding(.horizontal)
                     .padding(.vertical, 12)
@@ -89,8 +93,23 @@ struct LessonContainerView: View {
                         }
                         .transition(.opacity)
                     } else {
-                        FillInTheBlankView(exercise: ex, onCheck: handleCheck)
-                            .transition(.opacity)
+                        switch ex.exerciseType {
+                        case .multipleChoice:
+                            MultipleChoiceView(exercise: ex, onCheck: handleCheck)
+                                .transition(.opacity)
+                        case .listenChoosePhonetic:
+                            ListenChoosePhoneticView(exercise: ex, onCheck: handleCheck)
+                                .transition(.opacity)
+                        case .rebuildVerse:
+                            RebuildVerseView(exercise: ex, onCheck: handleCheck)
+                                .transition(.opacity)
+                        case .fillMissingPhonetic:
+                            FillMissingPhoneticView(exercise: ex, onCheck: handleCheck)
+                                .transition(.opacity)
+                        default:
+                            FillInTheBlankView(exercise: ex, onCheck: handleCheck)
+                                .transition(.opacity)
+                        }
                     }
 
                     Spacer()
@@ -126,6 +145,11 @@ struct LessonContainerView: View {
         .onDisappear {
             AudioService.shared.stop()
         }
+        .sheet(isPresented: $showHeartsInfo) {
+            StatInfoSheet(kind: .hearts, streak: appState.streak, hearts: appState.hearts)
+                .presentationDetents([.fraction(0.38)])
+                .presentationBackground(DuoTheme.bgDarkSecondary)
+        }
     }
 
     // MARK: - Actions
@@ -142,6 +166,7 @@ struct LessonContainerView: View {
         withAnimation { showFeedback = false }
 
         if isAnswerCorrect {
+            AudioService.shared.playCompletionEffect()
             progress = 1.0
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 withAnimation { isCompleted = true }

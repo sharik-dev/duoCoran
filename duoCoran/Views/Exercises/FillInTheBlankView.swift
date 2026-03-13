@@ -8,9 +8,14 @@ struct FillInTheBlankView: View {
 
     private let audio = AudioService.shared
 
-    /// Words shown in the bank (shuffled once on appear)
-    @State private var shuffledWords: [String] = []
-    /// Indices into shuffledWords that the user has selected, in tap order
+    private struct WordPair {
+        let arabic: String
+        let phonetic: String
+    }
+
+    /// Word pairs (arabic + phonetic) shuffled once on appear
+    @State private var shuffledPairs: [WordPair] = []
+    /// Indices into shuffledPairs that the user has selected, in tap order
     @State private var selectedIndices: [Int] = []
     @State private var hasChecked = false
 
@@ -97,7 +102,7 @@ struct FillInTheBlankView: View {
                 // Selected words (RTL)
                 FlowLayout(spacing: 8) {
                     ForEach(Array(selectedIndices.enumerated()), id: \.offset) { pos, idx in
-                        WordChip(word: shuffledWords[idx], style: .selected)
+                        WordChip(word: shuffledPairs[idx].arabic, phonetic: shuffledPairs[idx].phonetic, style: .selected)
                             .onTapGesture {
                                 if !hasChecked { deselectAt(position: pos) }
                             }
@@ -126,9 +131,9 @@ struct FillInTheBlankView: View {
 
             // Word bank
             FlowLayout(spacing: 10) {
-                ForEach(Array(shuffledWords.enumerated()), id: \.offset) { idx, word in
+                ForEach(Array(shuffledPairs.enumerated()), id: \.offset) { idx, pair in
                     let isUsed = selectedIndices.contains(idx)
-                    WordChip(word: word, style: isUsed ? .used : .available)
+                    WordChip(word: pair.arabic, phonetic: pair.phonetic, style: isUsed ? .used : .available)
                         .onTapGesture {
                             if !isUsed && !hasChecked { selectIndex(idx) }
                         }
@@ -150,7 +155,9 @@ struct FillInTheBlankView: View {
             .padding(.bottom, 20)
         }
         .onAppear {
-            shuffledWords = exercise.exerciseWords.shuffled()
+            shuffledPairs = zip(exercise.exerciseWords, exercise.phoneticWords)
+                .map { WordPair(arabic: $0.0, phonetic: $0.1) }
+                .shuffled()
         }
     }
 
@@ -170,7 +177,7 @@ struct FillInTheBlankView: View {
 
     private func checkAnswer() {
         hasChecked = true
-        let userAnswer = selectedIndices.map { shuffledWords[$0] }.joined(separator: " ")
+        let userAnswer = selectedIndices.map { shuffledPairs[$0].arabic }.joined(separator: " ")
         let isCorrect = userAnswer == exercise.arabic
         onCheck(isCorrect)
 
@@ -191,28 +198,43 @@ enum WordChipStyle { case available, selected, used }
 
 struct WordChip: View {
     let word: String
+    let phonetic: String
     let style: WordChipStyle
 
     var body: some View {
-        Text(word)
-            .font(.system(size: 19, weight: .bold))
-            .foregroundColor(textColor)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(bgColor)
-            .cornerRadius(12)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(borderColor, lineWidth: 2)
-            )
-            .shadow(color: shadowColor, radius: 0, x: 0, y: 3)
-            .opacity(style == .used ? 0 : 1)
+        VStack(spacing: 2) {
+            Text(word)
+                .font(.system(size: 19, weight: .bold))
+                .foregroundColor(textColor)
+            Text(phonetic)
+                .font(.system(size: 10, weight: .medium, design: .serif))
+                .italic()
+                .foregroundColor(phoneticColor)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .background(bgColor)
+        .cornerRadius(12)
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(borderColor, lineWidth: 2)
+        )
+        .shadow(color: shadowColor, radius: 0, x: 0, y: 3)
+        .opacity(style == .used ? 0 : 1)
     }
 
     private var textColor: Color {
         switch style {
         case .available: return .white
         case .selected:  return DuoTheme.duoBlue
+        case .used:      return .clear
+        }
+    }
+
+    private var phoneticColor: Color {
+        switch style {
+        case .available: return DuoTheme.textSecondary
+        case .selected:  return DuoTheme.duoBlue.opacity(0.7)
         case .used:      return .clear
         }
     }
@@ -248,7 +270,7 @@ struct DashedBlank: View {
     var body: some View {
         RoundedRectangle(cornerRadius: 8)
             .stroke(DuoTheme.borderDark, style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
-            .frame(width: 52, height: 40)
+            .frame(width: 52, height: 56)
     }
 }
 
